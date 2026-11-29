@@ -31,7 +31,8 @@ jobs:
         # as in the release: phase-companion-<loader>-<code line>-<mod version>.jar; the manifest
         # lists every game version of the adapter (minecraft_versions in its gradle.properties).
         # Gradle runs on Java 25, which ForgeGradle also uses to run its tools; the 1.21.1
-        # jars are built for Java 21 (options.release), and Gradle downloads any missing Java itself.
+        # jars are built for Java 21 (options.release), the 1.20.1 ones by JDK 17 (a Java toolchain),
+        # and Gradle downloads any missing Java itself.
         run: |
           mkdir dist
           for loader in fabric forge neoforge; do

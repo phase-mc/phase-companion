@@ -13,10 +13,17 @@ Settings come from the Phase window: the mod reads `phase/room.json` in the worl
 
 | Loader | Minecraft |
 |---|---|
-| Fabric | 26.3 |
-| Fabric | 1.21.1 |
+| Fabric | 26.1–26.3 |
+| Fabric | 1.21.11 |
+| Fabric | 1.21–1.21.1 |
+| Fabric | 1.20–1.20.1 |
 | Forge | 1.21.1 |
-| NeoForge | 1.21.1 |
+| Forge | 1.20–1.20.1 |
+| NeoForge | 26.1–26.3 |
+| NeoForge | 1.21–1.21.1 |
+| NeoForge | 1.20.1 (the Forge 1.20.1 jar) |
+
+On Quilt, use the Fabric jar.
 
 Phase installs the right file for you. To install manually, download the jar from the [releases](https://github.com/phase-mc/phase-companion/releases/latest) and drop it into the `mods` folder.
 

@@ -1,0 +1,20 @@
+plugins {
+	// 1.20.1 ships obfuscated: Loom remaps the names, and the code is written against Mojang mappings.
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+apply from: rootProject.file('fabric/fabric.gradle')
+
+// 1.20-1.20.1 run on Java 17: the mod is compiled by JDK 17 and the game in the tests starts on it,
+// so nothing newer than Java 17 can slip in. Gradle downloads the JDK if this PC has none.
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}

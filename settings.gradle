@@ -23,8 +23,9 @@ rootProject.name = 'phase-companion'
 // common/<code line> for what differs per code line (mixins, TeamColors).
 // <loader>/<code line> are thin adapters: entry point, metadata, mixin list. A code line is
 // named after the newest game version it is built against, and one jar serves a range
-// (minecraft_versions in its gradle.properties): 1.21.1 covers 1.21–1.21.1, 26.3 covers 26.1–26.3.
+// (minecraft_versions in its gradle.properties): 1.20.1 covers 1.20–1.20.1, 1.21.1 covers 1.21–1.21.1,
+// 1.21.11 only itself, 26.3 covers 26.1–26.3.
 include 'core',
-		'fabric:26.3', 'fabric:1.21.1',
-		'forge:1.21.1',
+		'fabric:26.3', 'fabric:1.21.11', 'fabric:1.21.1', 'fabric:1.20.1',
+		'forge:1.21.1', 'forge:1.20.1',
 		'neoforge:26.3', 'neoforge:1.21.1'

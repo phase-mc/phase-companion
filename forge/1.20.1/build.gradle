@@ -1,0 +1,61 @@
+plugins {
+	id 'java'
+	// ModDevGradle for Forge 1.17-1.20.1: before 1.20.6 Forge runs the game with SRG names, so the jar is
+	// reobfuscated (reobfJar) and the mixins get a refmap from the Mixin annotation processor. The code is
+	// written with Mojang names, the same as on Fabric and on newer Forge.
+	id 'net.neoforged.moddev.legacyforge' version "${moddev_version}"
+}
+
+apply from: rootProject.file('loader.gradle')
+
+// 1.20.1 runs on Java 17: the mod is compiled by JDK 17. Gradle downloads the JDK if this PC has none.
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+legacyForge {
+	version = "${project.minecraft_version}-${project.forge_version}"
+}
+
+mixin {
+	add sourceSets.main, 'phase_companion.refmap.json'
+	config 'phase_companion.mixins.json'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	annotationProcessor "org.spongepowered:mixin:${project.mixin_version}:processor"
+}
+
+// Mixin check against game classes (common/src/test), shared by Forge and NeoForge.
+sourceSets.test.java.srcDir(rootProject.file('common/src/test/java'))
+dependencies {
+	testImplementation "org.ow2.asm:asm-tree:${project.asm_version}"
+	testImplementation "com.google.code.gson:gson:${project.gson_version}"
+}
+// The test only needs the bytecode of the game classes (Mojang names), the same ones the mod is built against.
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+processResources {
+	def props = [
+		version: "${project.mod_version}+forge.${project.name}",
+		forge: project.forge_range,
+		mc: project.minecraft_range,
+	]
+	inputs.properties props
+	filesMatching('META-INF/mods.toml') {
+		expand props
+	}
+}
+
+jar {
+	manifest {
+		// Forge finds the mod's mixin list only through this attribute; reobfJar keeps the manifest.
+		attributes 'MixinConfigs': 'phase_companion.mixins.json'
+	}
+}

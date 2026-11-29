@@ -22,7 +22,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
-import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -113,12 +112,13 @@ public final class Companion {
 		writeAliveOnce();
 		Optional<RoomWatcher.Result> result = watcher.poll();
 		if (result.isPresent()) {
-			switch (result.get()) {
-				case RoomWatcher.Changed changed -> {
-					standingDown = false;
-					apply(changed.room());
-				}
-				case RoomWatcher.Unsupported unsupported -> standDown(unsupported.reason());
+			// instanceof rather than a pattern switch: the 1.20.1 line compiles for Java 17.
+			RoomWatcher.Result next = result.get();
+			if (next instanceof RoomWatcher.Changed changed) {
+				standingDown = false;
+				apply(changed.room());
+			} else if (next instanceof RoomWatcher.Unsupported unsupported) {
+				standDown(unsupported.reason());
 			}
 		}
 		if (!standingDown) {
@@ -252,7 +252,7 @@ public final class Companion {
 		Scoreboard scoreboard = server.getScoreboard();
 		Objective meta = scoreboard.getObjective(META_OBJECTIVE);
 		if (meta != null) {
-			scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly(PULSE_HOLDER), meta).set(PULSE);
+			Scores.set(scoreboard, PULSE_HOLDER, meta, PULSE);
 		}
 	}
 
